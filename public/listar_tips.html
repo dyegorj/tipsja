@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Lista de Tips | ProTips</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-green">
+
+<header class="topo">
+    <h1>📋 Todas as Tips</h1>
+    <nav>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="nova_tip.html">Nova Tip</a>
+    </nav>
+</header>
+
+<main class="container">
+    <table class="tabela">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Data</th>
+                <th>Esporte</th>
+                <th>Mercado</th>
+                <th>Odd</th>
+                <th>Unidade</th>
+                <th>Resultado</th>
+                <th id="colAcoes">Ações</th>
+            </tr>
+        </thead>
+        <tbody id="listaTips">
+            <tr><td colspan="8">Carregando...</td></tr>
+        </tbody>
+    </table>
+</main>
+
+<script>
+let usuario = null;
+
+/* =====================
+   VERIFICA USUÁRIO LOGADO
+===================== */
+async function carregarUsuario() {
+    const res = await fetch("/me");
+
+    if (res.status !== 200) {
+        window.location.href = "login.html";
+        return;
+    }
+
+    usuario = await res.json();
+
+    // Se não for admin, remove coluna de ações
+    if (usuario.role !== "admin") {
+        document.getElementById("colAcoes").style.display = "none";
+    }
+}
+
+/* =====================
+   CARREGA TIPS
+===================== */
+async function carregarTips() {
+    const res = await fetch("/api/tips");
+    const tips = await res.json();
+
+    const tbody = document.getElementById("listaTips");
+    tbody.innerHTML = "";
+
+    if (tips.length === 0) {
+        tbody.innerHTML = "<tr><td colspan='8'>Nenhuma tip cadastrada</td></tr>";
+        return;
+    }
+
+    tips.forEach(t => {
+        const tr = document.createElement("tr");
+
+        const resultadoClasse =
+            t.resultado.toLowerCase() === "win" ? "green-text" : "red-text";
+
+        tr.innerHTML = `
+            <td>${t.id}</td>
+            <td>${new Date(t.data).toLocaleDateString()}</td>
+            <td>${t.esporte}</td>
+            <td>${t.mercado}</td>
+            <td>${Number(t.odd).toFixed(2)}</td>
+            <td>${t.unidade}</td>
+            <td class="${resultadoClasse}">
+                ${t.resultado.toUpperCase()}
+            </td>
+            <td class="acoes"></td>
+        `;
+
+        // AÇÕES APENAS PARA ADMIN
+        if (usuario.role === "admin") {
+            tr.querySelector(".acoes").innerHTML = `
+                <a class="btn small" href="editar_tip.html?id=${t.id}">Editar</a>
+                <button class="btn small red" onclick="excluirTip(${t.id})">
+                    Excluir
+                </button>
+            `;
+        }
+
+        tbody.appendChild(tr);
+    });
+}
+
+/* =====================
+   EXCLUIR TIP (ADMIN)
+===================== */
+async function excluirTip(id) {
+    if (!confirm("Deseja excluir esta tip?")) return;
+
+    const res = await fetch(`/api/tips/${id}`, {
+        method: "DELETE"
+    });
+
+    const r = await res.json();
+    alert(r.status);
+
+    carregarTips();
+}
+
+/* =====================
+   INIT
+===================== */
+(async function init() {
+    await carregarUsuario();
+    await carregarTips();
+})();
+</script>
+
+</body>
+</html>

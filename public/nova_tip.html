@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Nova Tip | ProTips</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <div class="header-container">
+        <div class="logo">PROTIPS</div>
+    </div>
+</header>
+
+<div class="container">
+    <h2 class="section-title">📥 Cadastrar Nova Tip</h2>
+
+    <div class="card">
+        <form id="tipForm">
+            <label>Data</label>
+            <input type="date" required id="data">
+
+            <label>Esporte</label>
+            <input type="text" placeholder="Futebol, NBA..." required id="esporte">
+
+            <label>Mercado</label>
+            <input type="text" placeholder="Over 2.5, ML..." required id="mercado">
+
+            <label>Odd</label>
+            <input type="number" step="0.01" required id="odd">
+
+            <label>Unidade</label>
+            <input type="number" step="0.1" required id="unidade">
+
+            <label>Resultado</label>
+            <select id="resultado">
+                <option value="WIN">WIN</option>
+                <option value="LOSS">LOSS</option>
+            </select>
+
+            <button type="submit">Salvar Tip</button>
+        </form>
+    </div>
+</div>
+
+<script>
+document.getElementById("tipForm").addEventListener("submit", async function(e) {
+    e.preventDefault();
+
+    const tip = {
+        data: document.getElementById("data").value,
+        esporte: document.getElementById("esporte").value,
+        mercado: document.getElementById("mercado").value,
+        odd: Number(document.getElementById("odd").value),
+        unidade: Number(document.getElementById("unidade").value),
+        resultado: document.getElementById("resultado").value
+    };
+
+    try {
+        const res = await fetch("http://localhost:3000/api/tips", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(tip)
+        });
+
+        const dataRes = await res.json();
+
+        if (res.ok) {
+            alert(dataRes.status || "Tip cadastrada com sucesso!");
+            this.reset();
+        } else {
+            alert("Erro: " + (dataRes.erro || "Falha ao salvar tip"));
+        }
+
+    } catch (err) {
+        alert("Erro de conexão com o servidor");
+        console.error(err);
+    }
+});
+</script>
+
+</body>
+</html>

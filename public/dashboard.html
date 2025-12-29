@@ -1,0 +1,185 @@
+<script>
+fetch("/me")
+  .then(res => {
+      if (!res.ok) window.location.href = "/login.html";
+  });
+</script>
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard Estatístico | ProTips Sports</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- CSS GLOBAL -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- CHART.JS -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<header>
+    <div class="header-container">
+        <div class="logo">PRO<span style="color:#00ff88;">TIPS</span></div>
+        <nav>
+            <a href="index.html">Início</a>
+            <a href="listar_tips.html">Listar</a>
+            <a href="nova_tip.html">Nova Tip</a>
+            <a href="contato.html">Contato</a>
+            
+
+        </nav>
+    </div>
+</header>
+
+<section class="hero">
+    <div class="hero-content">
+        <h1>Dashboard <span>Estatístico</span></h1>
+        <p>
+            Transparência total. Resultados reais, gestão de banca e análise
+            de performance no longo prazo.
+        </p>
+    </div>
+</section>
+
+<div class="container">
+
+    <!-- KPIs -->
+    <h2 class="section-title">📈 Indicadores Principais</h2>
+
+    <div class="grid">
+        <div class="card">
+            <h4>ROI</h4>
+            <p>Últimos 30 dias</p>
+            <span class="odd">+18.4%</span>
+        </div>
+
+        <div class="card">
+            <h4>Taxa de Acerto</h4>
+            <p>Entradas simples</p>
+            <span class="odd">74%</span>
+        </div>
+
+        <div class="card">
+            <h4>Unidades</h4>
+            <p>Resultado acumulado</p>
+            <span class="odd">+32.0u</span>
+        </div>
+
+        <div class="card">
+            <h4>Drawdown Máx.</h4>
+            <p>Controle de risco</p>
+            <span class="odd">-6.2%</span>
+        </div>
+    </div>
+
+    <br><br>
+
+    <!-- GRÁFICO LUCRO -->
+    <h2 class="section-title">💰 Evolução de Lucro (Unidades)</h2>
+
+    <div class="card">
+        <canvas id="lucroChart"></canvas>
+    </div>
+
+    <br><br>
+
+    <!-- GRÁFICO ACERTOS -->
+    <h2 class="section-title">🎯 Acertos vs Erros</h2>
+
+    <div class="grid">
+        <div class="card">
+            <canvas id="acertosChart"></canvas>
+        </div>
+
+        <div class="card">
+            <h4>Resumo</h4>
+            <p>Entradas Totais: <strong id="entradas"></strong></p>
+            <p>Vitórias: <strong id="vitorias"></strong></p>
+            <p>Derrotas: <strong id="derrotas"></strong></p>
+            <p>Odd Média: <strong id="oddmedia"></strong></p>
+
+        </div>
+    </div>
+
+</div>
+
+<footer>
+    <p>© 2025 ProTips Sports • Estatísticas auditáveis</p>
+</footer>
+
+<!-- SCRIPTS -->
+<script>
+    // ===== GRÁFICO DE LUCRO =====
+    const lucroCtx = document.getElementById('lucroChart').getContext('2d');
+    new Chart(lucroCtx, {
+        type: 'line',
+        data: {
+            labels: ['Dia 1','Dia 5','Dia 10','Dia 15','Dia 20','Dia 25','Dia 30'],
+            datasets: [{
+                label: 'Unidades',
+                data: [0, 4, 8, 14, 18, 25, 32],
+                borderWidth: 3,
+                fill: true,
+                tension: 0.4
+            }]
+        },
+        options: {
+            plugins: {
+                legend: { display: false }
+            },
+            scales: {
+                y: {
+                    ticks: {
+                        color: '#a8d5c2'
+                    }
+                },
+                x: {
+                    ticks: {
+                        color: '#a8d5c2'
+                    }
+                }
+            }
+        }
+    });
+
+    // ===== GRÁFICO ACERTOS =====
+    const acertosCtx = document.getElementById('acertosChart').getContext('2d');
+    new Chart(acertosCtx, {
+        type: 'doughnut',
+        data: {
+            labels: ['Vitórias', 'Derrotas'],
+            datasets: [{
+                data: [100, 35],
+                borderWidth: 0
+            }]
+        },
+        options: {
+            plugins: {
+                legend: {
+                    labels: {
+                        color: '#e6fff4'
+                    }
+                }
+            }
+        }
+    });
+
+
+</script>
+
+<span class="odd" id="roi"></span>
+<span class="odd" id="winrate"></span>
+<span class="odd" id="unidades"></span>
+<span class="odd" id="drawdown"></span>
+
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="dashboard.js"></script>
+<script src="dashboard.js"></script>
+
+
+</body>
+</html>

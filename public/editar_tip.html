@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Editar Tip | ProTips</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-green">
+
+    <header class="topo">
+        <h1>✏️ Editar Tip</h1>
+        <nav>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="nova_tip.html">Nova Tip</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <form id="formEditarTip" class="card">
+            <input type="hidden" id="tipId">
+
+            <label>Data</label>
+            <input type="date" id="data" required>
+
+            <label>Esporte</label>
+            <input type="text" id="esporte" required>
+
+            <label>Mercado</label>
+            <input type="text" id="mercado" required>
+
+            <label>Odd</label>
+            <input type="number" step="0.01" id="odd" required>
+
+            <label>Unidade</label>
+            <input type="number" step="0.1" id="unidade" required>
+
+            <label>Resultado</label>
+            <select id="resultado" required>
+                <option value="win">Win</option>
+                <option value="loss">Loss</option>
+            </select>
+
+            <button type="submit" class="btn green">💾 Salvar Alterações</button>
+            <button type="button" class="btn red" onclick="excluirTip()">🗑 Excluir Tip</button>
+        </form>
+    </main>
+
+    <script>
+        // Lê o ID da URL (?id=3)
+        const params = new URLSearchParams(window.location.search);
+        const id = params.get("id");
+
+        if (!id) {
+            alert("ID da tip não informado.");
+            window.location.href = "dashboard.html";
+        }
+
+        document.getElementById("tipId").value = id;
+
+        // Carregar dados da tip
+        async function carregarTip() {
+            const res = await fetch(`/api/tips/${id}`);
+            const tip = await res.json();
+
+            document.getElementById("data").value = tip.data;
+            document.getElementById("esporte").value = tip.esporte;
+            document.getElementById("mercado").value = tip.mercado;
+            document.getElementById("odd").value = tip.odd;
+            document.getElementById("unidade").value = tip.unidade;
+            document.getElementById("resultado").value = tip.resultado;
+        }
+
+        carregarTip();
+
+        // Salvar edição
+        document.getElementById("formEditarTip").addEventListener("submit", async (e) => {
+            e.preventDefault();
+
+            const dados = {
+                data: data.value,
+                esporte: esporte.value,
+                mercado: mercado.value,
+                odd: odd.value,
+                unidade: unidade.value,
+                resultado: resultado.value
+            };
+
+            const res = await fetch(`/api/tips/${id}`, {
+                method: "PUT",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(dados)
+            });
+
+            const resposta = await res.json();
+            alert(resposta.status);
+            window.location.href = "dashboard.html";
+        });
+
+        // Excluir tip
+        async function excluirTip() {
+            if (!confirm("Deseja realmente excluir esta tip?")) return;
+
+            const res = await fetch(`/api/tips/${id}`, {
+                method: "DELETE"
+            });
+
+            const resposta = await res.json();
+            alert(resposta.status);
+            window.location.href = "dashboard.html";
+        }
+    </script>
+
+</body>
+</html>

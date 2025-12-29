@@ -1,0 +1,270 @@
+/* =========================
+   RESET & BASE
+========================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+/* =========================
+   VARIÁVEIS DE TEMA
+========================= */
+:root {
+    --bg-dark: #061b12;
+    --bg-card: #0d2a1c;
+    --bg-header: #04150e;
+    --green: #00ff88;
+    --green-dark: #00cc6f;
+    --text-main: #e6fff4;
+    --text-muted: #a8d5c2;
+}
+
+/* =========================
+   BODY (FUNDO COM DINHEIRO)
+========================= */
+body {
+    background:
+        linear-gradient(rgba(6,27,18,0.92), rgba(6,27,18,0.92)),
+        url("https://images.unsplash.com/photo-1605902711622-cfb43c44367f");
+    background-size: cover;
+    background-attachment: fixed;
+    color: var(--text-main);
+    line-height: 1.6;
+}
+
+/* =========================
+   HEADER
+========================= */
+header {
+    background: linear-gradient(90deg, #02130b, #062a1a);
+    border-bottom: 2px solid var(--green);
+}
+
+.header-container {
+    max-width: 1200px;
+    margin: auto;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: bold;
+    color: var(--green);
+}
+
+/* =========================
+   NAV
+========================= */
+nav a {
+    color: var(--text-main);
+    margin-left: 20px;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+nav a:hover {
+    color: var(--green);
+}
+
+/* =========================
+   HERO (TODAS AS PÁGINAS)
+========================= */
+.hero {
+    position: relative;
+    background:
+        linear-gradient(rgba(0,0,0,0.75), rgba(0,0,0,0.75)),
+        url("https://images.unsplash.com/photo-1523289333742-be1143f6b766");
+    background-size: cover;
+    background-position: center;
+}
+
+.hero-content {
+    max-width: 1200px;
+    margin: auto;
+    padding: 70px 20px;
+}
+
+.hero h1 {
+    font-size: 40px;
+    margin-bottom: 15px;
+}
+
+.hero h1 span {
+    color: var(--green);
+}
+
+.hero p {
+    font-size: 18px;
+    color: var(--text-muted);
+    max-width: 600px;
+}
+
+/* =========================
+   BOTÕES
+========================= */
+button {
+    background: linear-gradient(90deg, var(--green), var(--green-dark));
+    color: #002b18;
+    border: none;
+    padding: 14px 30px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 20px;
+}
+
+button:hover {
+    opacity: 0.9;
+}
+
+/* =========================
+   CONTAINER
+========================= */
+.container {
+    max-width: 1200px;
+    margin: 50px auto;
+    padding: 0 20px;
+}
+
+/* =========================
+   TÍTULOS
+========================= */
+.section-title {
+    font-size: 24px;
+    margin-bottom: 25px;
+    border-left: 5px solid var(--green);
+    padding-left: 12px;
+}
+
+/* =========================
+   GRID
+========================= */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+}
+
+/* =========================
+   CARD
+========================= */
+.card {
+    background: rgba(13,42,28,0.92);
+    border-radius: 14px;
+    padding: 20px;
+    border: 1px solid rgba(0,255,136,0.2);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 0 20px rgba(0,255,136,0.2);
+}
+
+.card h4 {
+    margin-bottom: 10px;
+}
+
+.card p {
+    font-size: 14px;
+    color: var(--text-muted);
+}
+
+/* =========================
+   ODDS
+========================= */
+.odd {
+    display: inline-block;
+    background: var(--green);
+    color: #002b18;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+/* =========================
+   TIPS LISTA
+========================= */
+.tip-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(0,255,136,0.2);
+}
+
+/* =========================
+   FORMULÁRIO
+========================= */
+input, textarea {
+    width: 100%;
+    background: #02130b;
+    border: 1px solid rgba(0,255,136,0.3);
+    color: var(--text-main);
+    padding: 10px;
+    border-radius: 6px;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: var(--text-muted);
+}
+
+/* =========================
+   FOOTER
+========================= */
+footer {
+    background: #02130b;
+    border-top: 2px solid var(--green);
+    padding: 30px;
+    text-align: center;
+    color: var(--text-muted);
+}
+
+/* =========================
+   RESPONSIVO
+========================= */
+@media (max-width: 768px) {
+    .hero h1 {
+        font-size: 30px;
+    }
+
+    nav a {
+        margin-left: 12px;
+        font-size: 14px;
+    }
+}
+
+.tabela {
+    width: 100%;
+    border-collapse: collapse;
+    background: rgba(0,0,0,0.6);
+    color: #fff;
+}
+
+.tabela th, .tabela td {
+    padding: 10px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    text-align: center;
+}
+
+.green-text {
+    color: #00ff99;
+    font-weight: bold;
+}
+
+.red-text {
+    color: #ff4d4d;
+    font-weight: bold;
+}
+
+.btn.small {
+    padding: 6px 10px;
+    font-size: 0.8em;
+}
